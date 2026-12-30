@@ -72,6 +72,7 @@ assign and resolve customer issues efficiently.
 ## 👨‍💻 Developer's
 
 - Developer 1: sadiya
+- Developer 2: Saniya
 - Course: Bachelor of Computer Applications (BCA)
 - College: SDC College, Kolar
 - Team: 06
