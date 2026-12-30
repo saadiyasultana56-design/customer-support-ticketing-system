@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | SupportDesk</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <h2>SupportDesk</h2>
+        </div>
+
+        <div class="sidebar-profile">
+            <div class="profile-avatar">AD</div>
+            <div>
+                <h4>Admin User</h4>
+                <p>Administrator</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="admin-dashboard.html" class="active">Dashboard</a>
+            <a href="#ticketManagement">Manage Tickets</a>
+            <a href="#userManagement">Manage Users</a>
+            <a href="#agentManagement">Manage Agents</a>
+            <a href="index.html">Home</a>
+            <a href="login.html" id="adminLogout">Logout</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>SupportDesk Administration</p>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <!-- Topbar -->
+        <header class="dashboard-topbar">
+
+            <div>
+                <h2>Admin Dashboard</h2>
+                <p>System overview and management</p>
+            </div>
+
+            <div class="topbar-user">
+                <div class="profile-avatar">AD</div>
+                <span>Admin User</span>
+            </div>
+
+        </header>
+
+        <div class="dashboard-content">
+
+            <!-- Welcome -->
+            <section class="welcome-section">
+                <div>
+                    <h1>Welcome, Administrator!</h1>
+                    <p>Monitor and manage your customer support system.</p>
+                </div>
+            </section>
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <p>Total Tickets</p>
+                        <h2 id="adminTotalTickets">0</h2>
+                    </div>
+                    <div class="stat-icon">🎫</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <p>Open Tickets</p>
+                        <h2 id="adminOpenTickets">0</h2>
+                    </div>
+                    <div class="stat-icon">📩</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <p>In Progress</p>
+                        <h2 id="adminProgressTickets">0</h2>
+                    </div>
+                    <div class="stat-icon">⚙️</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <p>Resolved Tickets</p>
+                        <h2 id="adminResolvedTickets">0</h2>
+                    </div>
+                    <div class="stat-icon">✅</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <p>Total Users</p>
+                        <h2 id="adminTotalUsers">0</h2>
+                    </div>
+                    <div class="stat-icon">👥</div>
+                </div>
+
+            </section>
+
+            <!-- Ticket Management -->
+            <section class="admin-section" id="ticketManagement">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Ticket Management</h2>
+                        <p>View and monitor all customer support tickets.</p>
+                    </div>
+                </div>
+
+                <div class="ticket-filters">
+
+                    <input
+                        type="text"
+                        id="adminTicketSearch"
+                        placeholder="Search ticket ID, subject or customer..."
+                    >
+
+                    <select id="adminStatusFilter">
+                        <option value="All">All Statuses</option>
+                        <option value="Open">Open</option>
+                        <option value="Assigned">Assigned</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Waiting for Customer">Waiting for Customer</option>
+                        <option value="Resolved">Resolved</option>
+                        <option value="Closed">Closed</option>
+                    </select>
+
+                    <select id="adminPriorityFilter">
+                        <option value="All">All Priorities</option>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                        <option value="Critical">Critical</option>
+                    </select>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table class="ticket-table">
+                        <thead>
+                            <tr>
+                                <th>Ticket ID</th>
+                                <th>Customer</th>
+                                <th>Subject</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Assigned Agent</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="adminTicketList">
+                            <tr>
+                                <td colspan="8">Loading tickets...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- User Management -->
+            <section class="admin-section" id="userManagement">
+
+                <div class="section-header">
+                    <div>
+                        <h2>User Management</h2>
+                        <p>View registered customers and support agents.</p>
+                    </div>
+                </div>
+
+                <div class="table-container">
+
+                    <table class="ticket-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="adminUserList">
+                            <tr>
+                                <td colspan="5">No user records available.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- Agent Management -->
+            <section class="admin-section" id="agentManagement">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Agent Management</h2>
+                        <p>Monitor support agent workloads.</p>
+                    </div>
+                </div>
+
+                
+
+                    <table class="ticket-table">
+                        <thead>
+                            <tr>
+                                <th>Agent Name</th>
+                                <th>Assigned Tickets</th>
+                                <th>In Progress</th>
+                                <th>Resolved</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="adminAgentList">
+                            <tr>
+                                <td colspan="5">No agent records available.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="js/guard.js"></script>
+<script>
+    protectPage(["admin"]);
+    displayCurrentUser();
+</script>
+<script src="js/admin.js"></script>
+
+</body>
+</html>

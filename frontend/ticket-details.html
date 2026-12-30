@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Details | SupportDesk</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <a href="index.html" class="logo sidebar-logo">
+            Support<span>Desk</span>
+        </a>
+
+        <div class="sidebar-user">
+            <div class="user-avatar">JD</div>
+            <div>
+                <h4>John Doe</h4>
+                <p>Customer</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-heading">MENU</p>
+
+            <a href="customer-dashboard.html" class="sidebar-link">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="customer-dashboard.html#ticketTable" class="sidebar-link active">
+                <span>🎫</span> My Tickets
+            </a>
+
+            <a href="create-ticket.html" class="sidebar-link">
+                <span>＋</span> Create Ticket
+            </a>
+
+            <p class="nav-heading">ACCOUNT</p>
+
+            <a href="login.html" class="sidebar-link">
+                <span>↪️</span> Logout
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>Need assistance?</p>
+            <span>Contact our support team.</span>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <header class="dashboard-topbar">
+            <div>
+                <h2>Ticket Details</h2>
+                <p>View your support request and conversation.</p>
+            </div>
+
+            <div class="topbar-avatar">JD</div>
+        </header>
+
+
+        <section class="dashboard-content">
+
+            <div class="page-breadcrumb">
+                <a href="customer-dashboard.html">Dashboard</a>
+                <span>/</span>
+                <a href="customer-dashboard.html#ticketTable">My Tickets</a>
+                <span>/</span>
+                <span>Ticket Details</span>
+            </div>
+
+
+            <!-- Ticket Header -->
+            <div class="ticket-detail-header">
+
+                <div>
+                    <span class="ticket-id" id="detailTicketId">
+                        #SD1001
+                    </span>
+
+                    <h1 id="detailSubject">
+                        Unable to login to account
+                    </h1>
+
+                    <p id="detailDate">
+                        Created on 28 October 2026
+                    </p>
+                </div>
+
+                <span class="ticket-status status-in-progress"
+                      id="detailStatus">
+                    In Progress
+                </span>
+
+            </div>
+
+
+            <div class="ticket-detail-grid">
+
+                <!-- Left: Ticket information -->
+                <div class="ticket-main-column">
+
+                    <div class="detail-card">
+
+                        <h3>Issue Description</h3>
+
+                        <p id="detailDescription">
+                            I am unable to log in to my account.
+                            Whenever I enter my credentials,
+                            the application displays an error message.
+                            Please help me resolve this issue.
+                        </p>
+
+                        <div class="detail-divider"></div>
+
+                        <div class="ticket-meta">
+
+                            <div>
+                                <span>Category</span>
+                                <strong id="detailCategory">Technical</strong>
+                            </div>
+
+                            <div>
+                                <span>Priority</span>
+                                <strong id="detailPriority">High</strong>
+                            </div>
+
+                            <div>
+                                <span>Assigned Agent</span>
+                                <strong id="detailAgent">Sarah Wilson</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Progress -->
+                    <div class="detail-card">
+
+                        <h3>Ticket Progress</h3>
+
+                        <div class="progress-timeline">
+
+                            <div class="timeline-item completed">
+                                <div class="timeline-dot"></div>
+
+                                <div>
+                                    <h4>Ticket Created</h4>
+                                    <p>Your support request was submitted.</p>
+                                </div>
+                            </div>
+
+                            <div class="timeline-item completed">
+                                <div class="timeline-dot"></div>
+
+                                <div>
+                                    <h4>Ticket Assigned</h4>
+                                    <p>Support agent assigned to your ticket.</p>
+                                </div>
+                            </div>
+
+                            <div class="timeline-item current">
+                                <div class="timeline-dot"></div>
+
+                                <div>
+                                    <h4>In Progress</h4>
+                                    <p>Your issue is currently being investigated.</p>
+                                </div>
+                            </div>
+
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+
+                                <div>
+                                    <h4>Resolved</h4>
+                                    <p>Waiting for issue resolution.</p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Conversation -->
+                    <div class="detail-card conversation-card">
+
+                        <h3>Conversation</h3>
+
+                        <div id="conversationList">
+
+                            <div class="chat-message agent-message">
+
+                                <div class="chat-avatar">SW</div>
+
+                                <div class="chat-content">
+
+                                    <div class="chat-header">
+                                        <strong>Sarah Wilson</strong>
+                                        <span>Support Agent</span>
+                                    </div>
+
+                                    <div class="chat-bubble">
+                                        Hello John, we have received your
+                                        request. Our technical team is
+                                        investigating the issue.
+                                    </div>
+
+                                    <small>29 October 2026, 10:30 AM</small>
+
+                                </div>
+
+                            </div>
+
+                            <div class="chat-message customer-message">
+
+                                <div class="chat-avatar">JD</div>
+
+                                <div class="chat-content">
+
+                                    <div class="chat-header">
+                                        <strong>John Doe</strong>
+                                        <span>Customer</span>
+                                    </div>
+
+                                    <div class="chat-bubble">
+                                        Thank you. I am still experiencing
+                                        the same login issue.
+                                    </div>
+
+                                    <small>29 October 2026, 11:00 AM</small>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Reply Form -->
+                        <form id="replyForm" class="reply-form">
+
+                            <label for="replyMessage">Write a Reply</label>
+
+                            <textarea
+                                id="replyMessage"
+                                rows="4"
+                                maxlength="2000"
+                                placeholder="Type your message here..."
+                                required
+                            ></textarea>
+
+                            <div class="reply-actions">
+
+                                <span id="replyCount">0 / 2000</span>
+
+                                <button type="submit" class="btn btn-primary">
+                                    Send Reply →
+                                </button>
+
+                            </div>
+
+                            <p id="replyFeedback" class="form-message"></p>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Right: Ticket Summary -->
+                <aside class="ticket-sidebar-column">
+
+                    <div class="detail-card">
+
+                        <h3>Ticket Information</h3>
+
+                        <div class="info-row">
+                            <span>Ticket Number</span>
+                            <strong id="sideTicketId">SD1001</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Status</span>
+                            <strong id="sideStatus">In Progress</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Priority</span>
+                            <strong id="sidePriority">High</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Created Date</span>
+                            <strong id="sideDate">28 Oct 2026</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="detail-card agent-card">
+
+                        <h3>Assigned Support Agent</h3>
+
+                        <div class="assigned-agent">
+                            <div class="agent-avatar">SW</div>
+
+                            <div>
+                                <h4 id="sideAgent">Sarah Wilson</h4>
+                                <p>Support Specialist</p>
+                            </div>
+                        </div>
+
+                        <p class="agent-note">
+                            Your assigned agent is available
+                            to assist with your request.
+                        </p>
+
+                    </div>
+
+                    <a href="customer-dashboard.html"
+                       class="btn btn-outline back-dashboard-btn">
+                        ← Back to Dashboard
+                    </a>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/tickets.js"></script>
+
+</body>
+</html>

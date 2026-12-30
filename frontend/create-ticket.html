@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Support Ticket | SupportDesk</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <a href="index.html" class="logo sidebar-logo">
+                Support<span>Desk</span>
+            </a>
+
+            <div class="sidebar-user">
+                <div class="user-avatar">JD</div>
+                <div>
+                    <h4>John Doe</h4>
+                    <p>Customer</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <p class="nav-heading">MENU</p>
+
+                <a href="customer-dashboard.html" class="sidebar-link">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="customer-dashboard.html#ticketTable" class="sidebar-link">
+                    <span>🎫</span> My Tickets
+                </a>
+
+                <a href="create-ticket.html" class="sidebar-link active">
+                    <span>＋</span> Create Ticket
+                </a>
+
+                <a href="#" class="sidebar-link">
+                    <span>👤</span> My Profile
+                </a>
+
+                <p class="nav-heading">ACCOUNT</p>
+
+                <a href="login.html" class="sidebar-link">
+                    <span>↪️</span> Logout
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Need assistance?</p>
+                <span>Contact our support team.</span>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+
+            <header class="dashboard-topbar">
+
+                <div>
+                    <h2>Create Support Ticket</h2>
+                    <p>Submit your issue to our support team.</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <div class="topbar-avatar">JD</div>
+                </div>
+
+            </header>
+
+
+            <section class="dashboard-content">
+
+                <div class="page-breadcrumb">
+                    <a href="customer-dashboard.html">Dashboard</a>
+                    <span>/</span>
+                    <span>Create Ticket</span>
+                </div>
+
+
+                <div class="create-ticket-container">
+
+                    <div class="ticket-form-heading">
+
+                        <div>
+                            <h1>Raise a New Ticket</h1>
+                            <p>
+                                Please provide the details of your issue.
+                                Our support team will assist you.
+                            </p>
+                        </div>
+
+                        <div class="required-note">
+                            * Required fields
+                        </div>
+
+                    </div>
+
+
+                    <form id="createTicketForm">
+
+                        <!-- Subject -->
+                        <div class="form-group">
+                            <label for="subject">
+                                Ticket Subject <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="subject"
+                                placeholder="Example: Unable to access my account"
+                                maxlength="100"
+                                required
+                            >
+
+                            <small>Briefly describe your issue.</small>
+                        </div>
+
+
+                        <!-- Category and Priority -->
+                        <div class="form-row">
+
+                            <div class="form-group">
+                                <label for="category">
+                                    Category <span class="required">*</span>
+                                </label>
+
+                                <select id="category" required>
+                                    <option value="">Select Category</option>
+                                    <option value="Technical">Technical Support</option>
+                                    <option value="Billing">Billing & Payments</option>
+                                    <option value="Account">Account Issues</option>
+                                    <option value="General">General Enquiry</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+
+                            <div class="form-group">
+                                <label for="priority">
+                                    Priority <span class="required">*</span>
+                                </label>
+
+                                <select id="priority" required>
+                                    <option value="">Select Priority</option>
+                                    <option value="Low">Low</option>
+                                    <option value="Medium">Medium</option>
+                                    <option value="High">High</option>
+                                    <option value="Critical">Critical</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+
+                        <!-- Description -->
+                        <div class="form-group">
+
+                            <label for="description">
+                                Issue Description <span class="required">*</span>
+                            </label>
+
+                            <textarea
+                                id="description"
+                                rows="7"
+                                maxlength="2000"
+                                placeholder="Explain your issue in detail. Include the steps that caused the problem..."
+                                required
+                            ></textarea>
+
+                            <div class="textarea-footer">
+                                <small>
+                                    Provide enough information to help us resolve your issue.
+                                </small>
+
+                                <span id="charCount">0 / 2000</span>
+                            </div>
+
+                        </div>
+
+
+                        <!-- Attachment -->
+                        <div class="form-group">
+
+                            <label for="attachment">
+                                Attach Supporting File
+                            </label>
+
+                            <div class="upload-area">
+
+                                <input
+                                    type="file"
+                                    id="attachment"
+                                    accept=".pdf,.png,.jpg,.jpeg,.doc,.docx"
+                                >
+
+                                <div>
+                                    <span class="upload-icon">📎</span>
+                                    <h4>Upload an attachment</h4>
+                                    <p>PDF, JPG, PNG or DOCX (Maximum 5 MB)</p>
+                                </div>
+
+                            </div>
+
+                            <p id="fileName" class="file-name"></p>
+
+                        </div>
+
+
+                        <!-- Form Buttons -->
+                        <div class="form-actions">
+
+                            <a href="customer-dashboard.html"
+                               class="btn btn-outline">
+                                Cancel
+                            </a>
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary"
+                            >
+                                Submit Ticket →
+                            </button>
+
+                        </div>
+
+                        <p id="ticketMessage" class="form-message"></p>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="js/tickets.js"></script>
+
+</body>
+</html>

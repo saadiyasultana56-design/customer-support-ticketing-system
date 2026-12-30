@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard | SupportDesk</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <a href="index.html" class="logo sidebar-logo">
+                Support<span>Desk</span>
+            </a>
+
+            <div class="sidebar-user">
+                <div class="user-avatar">JD</div>
+                <div>
+                    <h4>John Doe</h4>
+                    <p>Customer</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <p class="nav-heading">MENU</p>
+
+                <a href="customer-dashboard.html" class="sidebar-link active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="customer-dashboard.html#ticketTable" class="sidebar-link">
+                    <span>🎫</span> My Tickets
+                </a>
+
+                <a href="create-ticket.html" class="sidebar-link">
+                    <span>＋</span> Create Ticket
+                </a>
+
+                <a href="#" class="sidebar-link">
+                    <span>👤</span> My Profile
+                </a>
+
+                <p class="nav-heading">ACCOUNT</p>
+
+                <a href="#" class="sidebar-link" id="logoutBtn">
+                    <span>↪️</span> Logout
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Need assistance?</p>
+                <span>Contact our support team.</span>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+
+            <!-- Topbar -->
+            <header class="dashboard-topbar">
+
+                <div>
+                    <h2>Customer Dashboard</h2>
+                    <p>Manage and track your support requests.</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <span class="notification-icon">♧</span>
+                    <div class="topbar-avatar">JD</div>
+                </div>
+
+            </header>
+
+
+            <!-- Dashboard Content -->
+            <section class="dashboard-content">
+
+                <div class="welcome-section">
+
+                    <div>
+                        <h1>Welcome back, John! 👋</h1>
+                        <p>Here's an overview of your support activity.</p>
+                    </div>
+
+                    <a href="create-ticket.html" class="btn btn-primary">
+                        + Create New Ticket
+                    </a>
+
+                </div>
+
+
+                <!-- Statistics -->
+                <div class="stats-grid">
+
+                    <div class="dashboard-stat-card">
+                        <div class="stat-card-top">
+                            <span>Total Tickets</span>
+                            <div class="stat-icon blue-icon">🎫</div>
+                        </div>
+                        <h2 id="totalTickets">12</h2>
+                        <p>All your support requests</p>
+                    </div>
+
+                    <div class="dashboard-stat-card">
+                        <div class="stat-card-top">
+                            <span>Open Tickets</span>
+                            <div class="stat-icon orange-icon">📂</div>
+                        </div>
+                        <h2 id="openTickets">4</h2>
+                        <p>Awaiting assignment</p>
+                    </div>
+
+                    <div class="dashboard-stat-card">
+                        <div class="stat-card-top">
+                            <span>In Progress</span>
+                            <div class="stat-icon purple-icon">⚙️</div>
+                        </div>
+                        <h2 id="progressTickets">3</h2>
+                        <p>Currently being handled</p>
+                    </div>
+
+                    <div class="dashboard-stat-card">
+                        <div class="stat-card-top">
+                            <span>Resolved</span>
+                            <div class="stat-icon green-icon">✓</div>
+                        </div>
+                        <h2 id="resolvedTickets">5</h2>
+                        <p>Successfully completed</p>
+                    </div>
+
+                </div>
+
+
+                <!-- Recent Tickets -->
+                <div class="ticket-section" id="ticketTable">
+
+                    <div class="section-header">
+
+                        <div>
+                            <h2>My Support Tickets</h2>
+                            <p>View and track your recent requests.</p>
+                        </div>
+
+                        <a href="create-ticket.html" class="btn btn-primary">
+                            + New Ticket
+                        </a>
+
+                    </div>
+
+
+                    <!-- Search and Filter -->
+                    <div class="ticket-filters">
+
+                        <input
+                            type="text"
+                            id="ticketSearch"
+                            placeholder="Search ticket number or subject..."
+                        >
+
+                        <select id="statusFilter">
+                            <option value="all">All Status</option>
+                            <option value="Open">Open</option>
+                            <option value="Assigned">Assigned</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Waiting for Customer">Waiting for Customer</option>
+                            <option value="Resolved">Resolved</option>
+                            <option value="Closed">Closed</option>
+                        </select>
+
+                    </div>
+
+
+                    <!-- Ticket Table -->
+                    <div class="table-wrapper">
+
+                        <table class="ticket-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Ticket ID</th>
+                                    <th>Subject</th>
+                                    <th>Category</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="ticketList">
+
+                                <!-- JavaScript inserts ticket records here -->
+
+                            </tbody>
+
+                        </table>
+
+                        <div id="emptyTickets" class="empty-state" hidden>
+                            <h3>No tickets found</h3>
+                            <p>Try changing your search or status filter.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="js/guard.js"></script>
+<script>
+    protectPage(["customer"]);
+    displayCurrentUser();
+</script>
+<script src="js/customer.js"></script>
+
+</body>
+</html>

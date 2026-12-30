@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Dashboard | SupportDesk</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <h2>SupportDesk</h2>
+        </div>
+
+        <div class="sidebar-profile">
+            <div class="profile-avatar">SW</div>
+            <div>
+                <h4>Sarah Wilson</h4>
+                <p>Support Agent</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="agent-dashboard.html" class="active">Dashboard</a>
+            <a href="#ticketSection">All Tickets</a>
+            <a href="index.html">Home</a>
+            <a href="login.html" id="logoutLink">Logout</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>SupportDesk Agent Panel</p>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <!-- Topbar -->
+        <header class="dashboard-topbar">
+            <div>
+                <h2>Agent Dashboard</h2>
+                <p>Manage customer support requests</p>
+            </div>
+
+            <div class="topbar-user">
+                <div class="profile-avatar">SW</div>
+                <span>Sarah Wilson</span>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+                <div>
+                    <h1>Welcome back, Sarah!</h1>
+                    <p>Here is an overview of your support tickets.</p>
+                </div>
+            </section>
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <p>Assigned Tickets</p>
+                        <h2 id="assignedTickets">0</h2>
+                    </div>
+                    <div class="stat-icon">📋</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <p>Open Tickets</p>
+                        <h2 id="openTickets">0</h2>
+                    </div>
+                    <div class="stat-icon">📩</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <p>In Progress</p>
+                        <h2 id="progressTickets">0</h2>
+                    </div>
+                    <div class="stat-icon">⚙️</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <p>Waiting for Customer</p>
+                        <h2 id="waitingTickets">0</h2>
+                    </div>
+                    <div class="stat-icon">⏳</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <p>Resolved Tickets</p>
+                        <h2 id="resolvedTickets">0</h2>
+                    </div>
+                    <div class="stat-icon">✅</div>
+                </div>
+
+            </section>
+
+            <!-- Ticket Management -->
+            <section class="ticket-section" id="ticketSection">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Customer Support Tickets</h2>
+                        <p>Review, claim and update customer tickets.</p>
+                    </div>
+                </div>
+
+                <!-- Search and Filters -->
+                <div class="ticket-filters">
+
+                    <div class="search-box">
+                        <input
+                            type="text"
+                            id="agentSearch"
+                            placeholder="Search ticket ID, subject or customer..."
+                        >
+                    </div>
+
+                    <select id="agentStatusFilter">
+                        <option value="All">All Statuses</option>
+                        <option value="Open">Open</option>
+                        <option value="Assigned">Assigned</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Waiting for Customer">Waiting for Customer</option>
+                        <option value="Resolved">Resolved</option>
+                        <option value="Closed">Closed</option>
+                    </select>
+
+                    <select id="agentPriorityFilter">
+                        <option value="All">All Priorities</option>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                        <option value="Critical">Critical</option>
+                    </select>
+
+                </div>
+
+                <!-- Ticket Table -->
+                <div class="table-container">
+                    <table class="ticket-table">
+                        <thead>
+                            <tr>
+                                <th>Ticket ID</th>
+                                <th>Customer</th>
+                                <th>Subject</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="agentTicketList">
+                            <tr>
+                                <td colspan="7">Loading tickets...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="js/guard.js"></script>
+<script>
+    protectPage(["support agent"]);
+    displayCurrentUser();
+</script>
+<script src="js/agent.js"></script>
+
+</body>
+</html>
